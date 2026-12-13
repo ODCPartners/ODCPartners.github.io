@@ -130,8 +130,8 @@
 
   <div class="formcard">
     <form id="leadForm" novalidate>
-    <h2>Get My Cash Offer</h2>
-    <p class="fast">Takes under 2 minutes · Got a letter from us? Enter your Reference Number and we'll pull up your offer.</p>
+    <h2>Tell Us About Your Property</h2>
+    <p class="fast">Takes under 2 minutes · No obligation</p>
     <label for="f-name">Full Name</label>
     <input id="f-name" name="name" placeholder="Your name" autocomplete="name">
     <label for="f-phone">Phone Number</label>
@@ -147,9 +147,7 @@
     <input id="f-county" name="county" placeholder="e.g. Travis County, TX">
     <label for="f-apn">Parcel Number (APN) or Property Address</label>
     <input id="f-apn" name="apn" placeholder="APN or address">
-    <label for="f-owner">Reference Number (printed on your letter)</label>
-    <input id="f-owner" name="ownerId" placeholder="From page 1 of your letter — optional">
-    <button type="submit" class="submit">Request My Offer →</button>
+    <button type="submit" class="submit">Send My Property Info →</button>
     <p id="formStatus" class="formstatus" role="status" aria-live="polite"></p>
     <p class="fineprint">By submitting, you agree ODC Partners may call or text you about your property inquiry at the number provided. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. See our <a href="terms.html">Terms &amp; Conditions</a> and <a href="privacy-policy.html">Privacy Policy</a>. No spam — ever.</p>
     </form>
@@ -171,7 +169,7 @@
   <h2>How It Works</h2>
   <p class="lede">Three steps. That's it. Selling your land shouldn't be complicated.</p>
   <div class="steps">
-    <div class="step"><div class="num">1</div><h3>Tell Us About Your Land</h3><p>Call, text, or fill out the short form. If you got a letter from us, include your Reference Number so we can pull your property up fast.</p></div>
+    <div class="step"><div class="num">1</div><h3>Tell Us About Your Land</h3><p>Call, text, or fill out the short form with your property info and we'll take it from there.</p></div>
     <div class="step"><div class="num">2</div><h3>Get a Fair Cash Offer</h3><p>We research your property and send you a real all-cash offer. No pressure and no obligation — take your time deciding.</p></div>
     <div class="step"><div class="num">3</div><h3>Pick Your Closing Date</h3><p>We handle the paperwork and close through a licensed title company. You get paid — we cover the closing costs.</p></div>
   </div>
@@ -244,7 +242,7 @@ document.getElementById('leadForm').addEventListener('submit', function (ev) {
     intent: f.elements.namedItem('intent').value,
     county: f.elements.namedItem('county').value.trim(),
     apn: f.elements.namedItem('apn').value.trim(),
-    ownerId: f.elements.namedItem('ownerId').value.trim()
+    ownerId: ''
   };
   if (!data.name || !data.phone || !data.county || !data.apn) {
     status.className = 'formstatus err';
